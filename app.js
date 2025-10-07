@@ -16,7 +16,7 @@ import { GoogleGenerativeAI } from "https://esm.run/@google/generative-ai";
 
     const messagesDiv = document.getElementById("messages");
     const input = document.getElementById("userInput");
-    const sendBtn = document.getElementById("sendBtn");
+    const sendBtn = document.getElementById('sendBtn');
     const loading = document.getElementById("loading"); 
 
     // Make sendMessage available globally
@@ -73,9 +73,11 @@ import { GoogleGenerativeAI } from "https://esm.run/@google/generative-ai";
     // Add Enter key support
     input.addEventListener("keypress", function(event) {
       if (event.key === "Enter") {
-        sendMessage();
+       window.sendMessage();
       }
     });
 
     // Focus on input when page loads
     input.focus();
+
+    sendBtn.addEventListener('click', window.sendMessage);
